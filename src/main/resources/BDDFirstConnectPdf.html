@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Startup Details</title>
+<style>
+@page {
+	size: A4;
+	margin: 10mm;
+}
+</style>
+</head>
+
+<body>
+	<div
+		style="margin: 5px;height: 1000px; padding: 20px; box-sizing: border-box;">
+		<h1 style="text-align: center;">BDD First Connect</h1>
+		<!-- <div style="display:flex;justify-content: space-between;"> -->
+
+		<div style="width: '80%'">
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<strong>Startup:</strong> <span style="font-weight: bold;"
+					th:text="${map.get('name')}"></span>
+			</div>
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<strong>Email:</strong> <span th:text="${map.get('email')}"></span>
+			</div>
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<strong>Phone:</strong> <span th:text="${map.get('phone')}"></span>
+			</div>
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<span style="font-weight: bold; margin-right: 5px;">Member
+					Since:</span> <span th:text="${map.get('member')}"></span>
+			</div>
+		</div>
+		<div style="width: '20%'; float: right; margin-top: -100px;"
+			th:each="map: ${Startups}">
+			<img th:src="'data:image/jpeg;base64,' + ${map.get('imageUrl')}"
+				style="width: 100px; height: 100px;" alt="Startup-Logo.jpg" />
+		</div>
+		<!-- </div> -->
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Identifying Information</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+			<p>
+				<strong>Company's Name:</strong> <span th:text="${map.get('name')}"></span>
+			</p>
+			<p>
+				<strong>Nature of Entity:</strong> <span
+					th:text="${map.get('LegalEntity')}"></span>
+			</p>
+			<p>
+				<strong>Startup Stage:</strong> <span
+					th:text="${map.get('StartupStage')}"></span>
+			</p>
+			<p>
+				<strong>Company Registered Name:</strong> <span
+					th:text="${map.get('CompanyName')}"></span>
+			</p>
+		</div>
+
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Problem Identification</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+			<p>
+				<strong>Problem statement being addressed:</strong> <span
+					th:text="${map.get('ProblemStatement')}"></span>
+			</p>
+			<p>
+				<strong>How the problem is identified and it's background:</strong>
+				<span th:text="${map.get('ProblemIdentified')}"></span>
+			</p>
+			<p>
+				<strong> How the customers are impacted by the problem:</strong> <span
+					th:text="${map.get('ProblemImpact')}"></span>
+			</p>
+		</div>
+
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Solution Identification</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+			<p>
+				<strong>Solution to the provided problem statement:</strong> <span
+					th:text="${map.get('ProblemSolution')}"></span>
+			</p>
+			<p>
+				<strong>Overview of the product / service:</strong> <span
+					th:text="${map.get('ProductOverview')}"></span>
+			</p>
+			<p>
+				<strong>Details of testing/usage of the product or service
+					at any location:</strong> <span th:text="${map.get('TestingDetails')}"></span>
+			</p>
+			<p>
+				<strong>Uniqueness about the product/service:</strong> <span
+					th:text="${map.get('ProductUniqueness')}"></span>
+			</p>
+			<p>
+				<strong>How the solution addresses the problem that have
+					outlined earlier:</strong> <span th:text="${map.get('SolutionAddress')}"></span>
+			</p>
+
+		</div>
+
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>IP and Incubation</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+			<p>
+				<strong>Incubator name and location:</strong> <span
+					th:text="${map.get('Incubationcentername')}"></span>
+			</p>
+			<p>
+				<strong>Patent / Trademark / Copyright:</strong>
+			</p>
+			<table
+				style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+				<thead>
+					<tr>
+						<th
+							style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">No</th>
+						<th
+							style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Name</th>
+						<th
+							style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Description</th>
+						<th
+							style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Stage</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="map: ${Patents}" style="line-height: 20px;">
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('sno')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('PatentName')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('PatentDescription')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('PatentStage')}"></span></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Market and Competitors</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+			<p>
+				<strong>Target customers:</strong> <span
+					th:text="${map.get('TargetCustomer')}"></span>
+			</p>
+			<p>
+				<strong>Market Size:</strong> <span
+					th:text="${map.get('MarketSize')}"></span>
+			</p>
+			<p>
+				<strong>Sources of the market size and reference links:</strong> <span
+					th:text="${map.get('MarketSizeSource')}"></span>
+			</p>
+			<p>
+				<strong>Conducted market study or survey to identify the
+					customers:</strong> <span th:text="${map.get('marketStudy')}"></span>
+			</p>
+			<p>
+				<strong>How customers are acquired:</strong> <span
+					th:text="${map.get('acquirecustomers')}"></span>
+			</p>
+			<p>
+				<strong>How we are better than the competitors:</strong> <span
+					th:text="${map.get('betterthancompetitiors')}"></span>
+			</p>
+
+		</div>
+
+		<p>
+			<strong>Competitors:</strong>
+		</p>
+		<table
+			style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+			<thead>
+				<tr>
+					<th
+						style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">No</th>
+					<th
+						style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Name</th>
+					<th
+						style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Advantage</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="map: ${Competitors}" style="line-height: 20px;">
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('sno')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('CompetitorName')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('CompetitorAdvantage')}"></span></td>
+				</tr>
+			</tbody>
+		</table>
+		<p>
+			<strong>Awards or government projects done earlier:</strong>
+		</p>
+		<table
+			style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+			<thead>
+				<tr>
+					<th
+						style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">No</th>
+					<th
+						style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Awards</th>
+					<th
+						style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Advantage</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="map: ${awards}" style="line-height: 20px;">
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('sno')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('awards')}"></span></td>
+				</tr>
+			</tbody>
+		</table>
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Founders Background</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+			<p>
+				<strong>Founders Education and Experience:</strong>
+			</p>
+			<table
+				style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+				<thead>
+					<tr>
+						<th
+							style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">No</th>
+						<th
+							style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Name</th>
+						<th
+							style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Education</th>
+						<th
+							style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Experience</th>
+						<th
+							style="width: 11%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">companies
+							Owned</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="map: ${Founders}" style="line-height: 20px;">
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('sno')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('FounderName')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('FounderEducation')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('FounderExperience')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('companiesOwned')}"></span></td>
+					</tr>
+				</tbody>
+			</table>
+			<p>
+				<strong>Hiring for Employee Roles:</strong><span
+					th:text="${map.get('HiringEmployeeRole')}"></span>
+			</p>
+			<p>
+				<strong>Current Employees:</strong>
+			</p>
+			<table
+				style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+				<thead>
+					<tr>
+						<th
+							style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">No</th>
+						<th
+							style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Name</th>
+						<th
+							style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Role</th>
+						<th
+							style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Responsibility</th>
+						<th
+							style="width: 11%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Education</th>
+						<th
+							style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Professional
+							Experience</th>
+						<th
+							style="width: 11%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Relevant
+							Experience</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="map: ${Teams}" style="line-height: 20px;">
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('sno')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('EmployeeName')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('EmployeeRole')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('EmployeeResponsibility')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('EmployeeEducation')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('EmployeeProfessionalExp')}"></span></td>
+						<td
+							style="text-align: center; border: 1px solid; font-size: 10px;"><span
+							th:text="${map.get('EmployeeRelevantExp')}"></span></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Business Model</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+			<p>
+				<strong>Business Model:</strong> <span
+					th:text="${map.get('businessmodel')}"></span>
+			</p>
+			<p>
+				<strong>Time take to close one customer for the
+					product/service:</strong> <span
+					th:text="${map.get('customeracquisitiontimeline')}"></span>
+			</p>
+			<p>
+				<strong>Does the business model involve getting contracts
+					for service/product delivery or one-time sales only:</strong> <span
+					th:text="${map.get('deliveryoronetimesalespart')}"></span>
+			</p>
+			<p>
+				<strong>Manufacturing or developing components fully
+					in-house/are there components that are/can be contract
+					manufactured:</strong> <span th:text="${map.get('manufacturecomponents')}"></span>
+			</p>
+			<p>
+				<strong>Cost to put together/manufacture one unit of your
+					product/service:</strong> <span th:text="${map.get('unitcosts')}"></span>
+			</p>
+			<p>
+				<strong>Letter of Intent secured from potential customers
+					for the product/service:</strong> <span
+					th:text="${map.get('letterofintent')}"></span>
+			</p>
+		</div>
+		<p>
+			<strong>Secured Customer Contact Details:</strong>
+		</p>
+		<table
+			style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+			<thead>
+				<tr>
+					<th
+						style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">No</th>
+					<th
+						style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Name</th>
+					<th
+						style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">email</th>
+					<th
+						style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">phone</th>
+					<th
+						style="width: 11%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">location</th>
+					<th
+						style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Can
+						be Contacted</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="map: ${customers}" style="line-height: 20px;">
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('sno')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('customerName')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('customerEmail')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('customerPhone')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('customerLocation')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('customerCanContact')}"></span></td>
+				</tr>
+			</tbody>
+		</table>
+
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Fund Raised</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+			<p>
+				<strong>Revenue/Turnover for all completed financial years:</strong>
+				<span th:text="${map.get('turnover')}"></span>
+			</p>
+		</div>
+		<p>
+			<strong>Fund Raised History:</strong>
+		</p>
+		<table
+			style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+			<thead>
+				<tr>
+					<th
+						style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">No</th>
+					<th
+						style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Fund
+						Raised</th>
+					<th
+						style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Instrument
+						Type</th>
+					<th
+						style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">External
+						Funding</th>
+					<th
+						style="width: 11%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Remarks</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="map: ${FundRaise}" style="line-height: 20px;">
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('sno')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('raisefund')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('instrumenttype')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('externalfund')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('remarks')}"></span></td>
+				</tr>
+			</tbody>
+		</table>
+
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Prior Documents</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+			<p>
+				<strong>Funds required in the current round and proposed
+					usage:</strong> <span th:text="${map.get('expectedfunding')}"></span>
+			</p>
+		</div>
+	</div>
+</body>
+
+</html>

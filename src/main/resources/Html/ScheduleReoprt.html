@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reports</title>
+<style>
+@page {
+	size: A4;
+	margin: 0;
+}
+
+.container {
+	justify-content: space-around;
+	margin: 20px;
+}
+
+table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+th {
+	text-align: center;
+	background-color: #f2f2f2;
+	border: 1px solid;
+	padding: 8px;
+}
+
+td {
+	text-align: center;
+	background-color: white;
+	border: 1px solid;
+	padding: 8px;
+}
+
+h2 {
+	margin-left: 45px;
+	color: white;
+}
+
+.company {
+	text-align: center;
+	font-size: 20px;
+	margin: 0px;
+	border: 1px solid;
+	padding: 10px;
+	font-weight: bolder;
+	background-color: #f2f2f2;
+}
+
+.LDD-padding th {
+	padding: 12px;
+}
+
+.LDD-padding td {
+	padding: 12px;
+}
+</style>
+</head>
+
+<body style="background-color: #253b80;">
+
+	<div style="text-align: center;">
+		<img style="margin-top: 4%;"
+			src="https://startuptn-public-files.s3.ap-south-1.amazonaws.com/startup-white.png"
+			alt="Dynamic Image" height="85px" width="300px" />
+	</div>
+
+	<h2 th:text="'' + ${Role} + ' Report'"></h2>
+
+	<div class="container">
+		<table>
+			<tr>
+				<td style="padding: 0px; background-color: #253b80; border: none;">
+					<div style="width: 95%">
+						<p class="company">Screening/Validation</p>
+						<table>
+							<tr>
+								<th>Inprogress</th>
+								<th>Approved</th>
+								<th>Rejected</th>
+							</tr>
+							<tr>
+								<td th:text="${validationPending}"></td>
+								<td th:text="${validationApproved}"></td>
+								<td th:text="${validationRejected}"></td>
+							</tr>
+						</table>
+					</div>
+				</td>
+				<td style="padding: 0px; background-color: #253b80; border: none;">
+					<div>
+						<p class="company">Evaluation</p>
+						<table>
+							<tr>
+								<th>Inprogress</th>
+								<th>Approved</th>
+								<th>Rejected</th>
+							</tr>
+							<tr>
+								<td th:text="${evaluationPending}"></td>
+								<td th:text="${evaluationBDD}"></td>
+								<td th:text="${evaluationMentoring}"></td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+		</table>
+
+		<div style="margin-top: 4%">
+			<p class="company">BDD - First Connect</p>
+			<table>
+				<tr>
+					<th>Inprogress</th>
+					<th>Details Submitted by Startup</th>
+					<th>Report under Review</th>
+					<th>Approved</th>
+					<th>Recommended to Other Schemes</th>
+				</tr>
+				<tr>
+					<td th:text="${recommendedToBDD}"></td>
+					<td th:text="${bddSubmittedByStartup}"></td>
+					<td th:text="${bddReportUnderReview}"></td>
+					<td th:text="${bddFirstConnectApproved}"></td>
+					<td th:text="${bddFirstConnectRejected}"></td>
+				</tr>
+			</table>
+		</div>
+
+		<div style="margin-top: 4%">
+			<p class="company">BDD - Deep Dive</p>
+			<table>
+				<tr>
+					<th>Inprogress</th>
+					<th>Details Submitted by Startup</th>
+					<th>Report under Review</th>
+					<th>Approved</th>
+					<th>Recommended to Other Schemes</th>
+				</tr>
+				<tr>
+					<td th:text="${approvedForBDDDeepDive}"></td>
+					<td th:text="${bddDeepDetailsSubByStartup}"></td>
+					<td th:text="${bddDeepDiveReportUnderReview}"></td>
+					<td th:text="${bddDeepDiveApproved}"></td>
+					<td th:text="${bddDeepDiveRejected}"></td>
+				</tr>
+			</table>
+		</div>
+
+		<div style="margin-top: 4%">
+			<table>
+				<tr>
+					<td style="padding: 0px; background-color: #253b80; border: none;">
+						<div style="width: 95%">
+							<p class="company">IC</p>
+							<table>
+								<tr>
+									<th>Inprogress</th>
+									<th>Approved</th>
+									<th>Rejected</th>
+								</tr>
+								<tr>
+									<td th:text="${approvedForIc}"></td>
+									<td th:text="${approvedForPSC}"></td>
+									<td th:text="${icRecomToOtherSchemes}"></td>
+								</tr>
+							</table>
+						</div>
+					</td>
+					<td style="padding: 0px; background-color: #253b80; border: none;">
+						<div>
+							<p class="company">PSC</p>
+							<table>
+								<tr>
+									<th>Inprogress</th>
+									<th>Approved</th>
+									<th>Rejected</th>
+								</tr>
+								<tr>
+									<td th:text="${approvedForPSCPending}"></td>
+									<td th:text="${approvedForLDD}"></td>
+									<td th:text="${pscRejected}"></td>
+								</tr>
+							</table>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div style="margin-top: 4%;">
+			<p class="company">LDD</p>
+			<table>
+				<tr>
+					<th>Inprogress</th>
+					<th>Details Submitted by Startup</th>
+					<th>Report under Review</th>
+					<th>Approved</th>
+					<th>Recommended to Other Schemes</th>
+				</tr>
+				<tr>
+					<td th:text="${lddDetailsSubByStartup}"></td>
+					<td th:text="${lddReportunderReview}"></td>
+					<td th:text="${approvedForLDDPending}"></td>
+					<td th:text="${approvedForFDD}"></td>
+					<td th:text="${lddRecomToOtherSchemes}"></td>
+				</tr>
+			</table>
+		</div>
+
+		<div style="margin-top: 8%; page-break-before: always;">
+			<p class="company">FDD</p>
+			<table>
+				<tr>
+					<th>Inprogress</th>
+					<th>Details Submitted by Startup</th>
+					<th>Report under Review</th>
+					<th>Approved</th>
+					<th>Recommended to Other Schemes</th>
+				</tr>
+				<tr>
+					<td th:text="${approvedForFDDPending}"></td>
+					<td th:text="${fddDetailsSubByStartup}"></td>
+					<td th:text="${fddReportUnderReview}"></td>
+					<td th:text="${movedToCPStage}"></td>
+					<td th:text="${fddRecomToOtherSchemes}"></td>
+				</tr>
+			</table>
+		</div>
+
+		<div style="margin-top: 4%;">
+			<table>
+				<tr>
+					<td style="padding: 0px; background-color: #253b80; border: none;">
+						<div style="width: 95%">
+							<p class="company">FS</p>
+							<table>
+								<tr>
+									<th>Inprogress</th>
+									<th>Approved</th>
+								</tr>
+								<tr>
+									<td th:text="${movedToCPStagePending}"></td>
+									<td th:text="${fundSanctionedApproved}"></td>
+								</tr>
+							</table>
+						</div>
+					</td>
+					<td style="padding: 0px; background-color: #253b80; border: none;">
+						<div>
+							<p class="company">FD</p>
+							<table>
+								<tr>
+									<th>Inprogress</th>
+									<th>Approved</th>
+								</tr>
+								<tr>
+									<td th:text="${fundSanctionedPending}"></td>
+									<td th:text="${fundDisbursedApproved}"></td>
+								</tr>
+							</table>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div style="margin-top: 4%;">
+		<div style="margin: auto; width: 80%;">
+			<table>
+				<tr class="LDD-padding">
+					<th style="background-color: rgb(225, 223, 223);">Onboarding</th>
+					<th style="background-color: rgb(225, 223, 223);">Total</th>
+					<th style="background-color: rgb(225, 223, 223);">Last 7 Days</th>
+					<th style="background-color: rgb(225, 223, 223);">Last 15 Days</th>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Validation Pending</td>
+					<td th:text="${validationPending}"></td>
+					<td th:text="${validationPending7}"></td>
+					<td th:text="${validationPending15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Validation Approved</td>
+					<td th:text="${validationApproved}"></td>
+					<td th:text="${validationApproved7}"></td>
+					<td th:text="${validationApproved15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Validation Rejected</td>
+					<td th:text="${validationRejected}"></td>
+					<td th:text="${validationRejected7}"></td>
+					<td th:text="${validationRejected15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Recommended to BDD First Connect</td>
+					<td th:text="${evaluationBDD}"></td>
+					<td th:text="${evaluationBDD7}"></td>
+					<td th:text="${evaluationBDD15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Evaluator Recommended to Mentorship / Other Schemes</td>
+					<td th:text="${evaluationMentoring}"></td>
+					<td th:text="${evaluationMentoring7}"></td>
+					<td th:text="${evaluationMentoring15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>BDD First Connect Details Submitted by Startup</td>
+					<td th:text="${bddSubmittedByStartup}"></td>
+					<td th:text="${bddSubmittedByStartup7}"></td>
+					<td th:text="${bddSubmittedByStartup15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>BDD First Connect Report under Review</td>
+					<td th:text="${bddReportUnderReview}"></td>
+					<td th:text="${bddReportUnderReview7}"></td>
+					<td th:text="${bddReportUnderReview15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Approved for BDD Deep Dive</td>
+					<td th:text="${approvedForBDDDeepDive}"></td>
+					<td th:text="${approvedForBDDDeepDive7}"></td>
+					<td th:text="${approvedForBDDDeepDive15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>BDD Deep Dive Details Submitted by Startup</td>
+					<td th:text="${bddDeepDetailsSubByStartup}"></td>
+					<td th:text="${bddDeepDetailsSubByStartup7}"></td>
+					<td th:text="${bddDeepDetailsSubByStartup15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>BDD First Connect Recommended to Other Schemes</td>
+					<td th:text="${bddFirstConnectRejected}"></td>
+					<td th:text="${bddFirstConnectRejected7}"></td>
+					<td th:text="${bddFirstConnectRejected15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>BDD Deep Dive Report under Review</td>
+					<td th:text="${bddDeepDiveReportUnderReview}"></td>
+					<td th:text="${bddDeepDiveReportUnderReview7}"></td>
+					<td th:text="${bddDeepDiveReportUnderReview15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Approved for IC</td>
+					<td th:text="${approvedForIc}"></td>
+					<td th:text="${approvedForIc7}"></td>
+					<td th:text="${approvedForIc15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>BDD Deepdive Recommended to Other Schemes</td>
+					<td th:text="${bddDeepDiveRejected}"></td>
+					<td th:text="${bddDeepDiveRejected7}"></td>
+					<td th:text="${bddDeepDiveRejected15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Approved for PSC</td>
+					<td th:text="${approvedForPSC}"></td>
+					<td th:text="${approvedForPSC7}"></td>
+					<td th:text="${approvedForPSC15}"></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<div style="margin-top: 8%; page-break-before: always;">
+		<div style="margin: auto; width: 80%;">
+			<table>
+				<tr class="LDD-padding">
+					<th style="background-color: rgb(225, 223, 223);">Onboarding</th>
+					<th style="background-color: rgb(225, 223, 223);">Total</th>
+					<th style="background-color: rgb(225, 223, 223);">Last 7 Days</th>
+					<th style="background-color: rgb(225, 223, 223);">Last 15 Days</th>
+				</tr>
+				<tr class="LDD-padding">
+					<td>IC Recommended to Other Schemes</td>
+					<td th:text="${icRecomToOtherSchemes}"></td>
+					<td th:text="${icRecomToOtherSchemes7}"></td>
+					<td th:text="${icRecomToOtherSchemes15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>PSC Rejected</td>
+					<td th:text="${pscRejected}"></td>
+					<td th:text="${pscRejected7}"></td>
+					<td th:text="${pscRejected15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Approved for DD</td>
+					<td th:text="${approvedForLDD}"></td>
+					<td th:text="${approvedForLDD7}"></td>
+					<td th:text="${approvedForLDD15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>DD Details Submitted by Startup</td>
+					<td th:text="${lddDetailsSubByStartup}"></td>
+					<td th:text="${lddDetailsSubByStartup7}"></td>
+					<td th:text="${lddDetailsSubByStartup15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>DD Report under Review</td>
+					<td th:text="${lddReportunderReview}"></td>
+					<td th:text="${lddReportunderReview7}"></td>
+					<td th:text="${lddReportunderReview15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>DD Recommended to Other Schemes</td>
+					<td th:text="${lddRecomToOtherSchemes}"></td>
+					<td th:text="${lddRecomToOtherSchemes7}"></td>
+					<td th:text="${lddRecomToOtherSchemes15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Approved for CP</td>
+					<td th:text="${approvedForFDD}"></td>
+					<td th:text="${approvedForFDD7}"></td>
+					<td th:text="${approvedForFDD15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>CP Report under Review</td>
+					<td th:text="${fddDetailsSubByStartup}"></td>
+					<td th:text="${fddDetailsSubByStartup7}"></td>
+					<td th:text="${fddDetailsSubByStartup15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Approved for Fund Sanction</td>
+					<td th:text="${fddReportUnderReview}"></td>
+					<td th:text="${fddReportUnderReview7}"></td>
+					<td th:text="${fddReportUnderReview15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>CP Recommended to Other Schemes</td>
+					<td th:text="${fddRecomToOtherSchemes}"></td>
+					<td th:text="${fddRecomToOtherSchemes7}"></td>
+					<td th:text="${fddRecomToOtherSchemes15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Approved for Fund Disbursement</td>
+					<td th:text="${fundSanctionedApproved}"></td>
+					<td th:text="${fundSanctionedApproved7}"></td>
+					<td th:text="${fundSanctionedApproved15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>FS Recommended to Other Schemes</td>
+					<td th:text="${fundSanctionedPending}"></td>
+					<td th:text="${fundSanctionedPending7}"></td>
+					<td th:text="${fundSanctionedPending15}"></td>
+				</tr>
+				<tr class="LDD-padding">
+					<td>Approved for CS Stage</td>
+					<td th:text="${fundDisbursedApproved}"></td>
+					<td th:text="${fundDisbursedApproved7}"></td>
+					<td th:text="${fundDisbursedApproved15}"></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+</body>
+
+</html>

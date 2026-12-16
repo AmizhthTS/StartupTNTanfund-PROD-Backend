@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Startup Details</title>
+<style>
+@page {
+	size: A4;
+	margin: 10mm;
+}
+</style>
+</head>
+
+<body>
+	<div
+		style="margin: 5px; background: url('/opt/cmarf/tnlogo.png') center/300px no-repeat; height: 1000px; padding: 20px; box-sizing: border-box;">
+		<h1 style="text-align: center;">BDD Deep Dive</h1>
+		<!-- <div style="display:flex;justify-content: space-between;"> -->
+
+		<div style="width: '80%'">
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<strong>Startup:</strong> <span style="font-weight: bold;"
+					th:text="${map.get('name')}"></span>
+			</div>
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<strong>Email:</strong> <span th:text="${map.get('email')}"></span>
+			</div>
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<strong>Phone:</strong> <span th:text="${map.get('phone')}"></span>
+			</div>
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<span style="font-weight: bold; margin-right: 5px;">Member
+					Since:</span> <span th:text="${map.get('member')}"></span>
+			</div>
+		</div>
+		<div style="width: '20%'; float: right; margin-top: -100px;"
+			th:each="map: ${Startups}">
+			<img th:src="'data:image/jpeg;base64,' + ${map.get('imageUrl')}"
+				style="width: 100px; height: 100px;" alt="Startup-Logo.jpg" />
+		</div>
+		<!-- </div> -->
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>
+				<strong>Contact Details of Vendor:</strong>
+			</h2>
+		</div>
+		<table
+			style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+			<thead>
+				<tr>
+					<th
+						style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">No</th>
+					<th
+						style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Name</th>
+					<th
+						style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Email</th>
+					<th
+						style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">Phone</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="map: ${vendors}" style="line-height: 20px;">
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('sno')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('vendorName')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('vendorEmail')}"></span></td>
+					<td style="text-align: center; border: 1px solid; font-size: 10px;"><span
+						th:text="${map.get('vendorPhone')}"></span></td>
+				</tr>
+			</tbody>
+		</table>
+
+
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>GST Portal Login and Password</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${DeepDive}">
+			<p>
+				<strong>Username:</strong> <span th:text="${map.get('gstUsername')}"></span>
+			</p>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${DeepDive}">
+			<p>
+				<strong>Password:</strong> <span th:text="${map.get('gstPassword')}"></span>
+			</p>
+		</div>
+
+		<div style="margin-bottom: 20px;" th:each="map: ${DeepDive}">
+			<div style="text-align: center; margin: 30px 0;">
+				<h2>Income Tax Login and Password</h2>
+			</div>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${DeepDive}">
+			<p>
+				<strong>Username:</strong> <span th:text="${map.get('taxUsername')}"></span>
+			</p>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${DeepDive}">
+			<p>
+				<strong>Password:</strong> <span th:text="${map.get('taxPassword')}"></span>
+			</p>
+		</div>
+
+		<div style="margin-bottom: 20px;" th:each="map: ${DeepDive}">
+			<p>
+				<strong>Disclosure of Related Party Transactions:</strong> <span
+					th:text="${map.get('disofrelayparty')}"></span>
+			</p>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${DeepDive}">
+			<p>
+				<strong> Explanation from the Auditor confirming the
+					involvement/non involvement of the promoters/directors in other
+					entities Inside and Outside India:</strong> <span
+					th:text="${map.get('auditorconfirm')}"></span>
+			</p>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${DeepDive}">
+			<p>
+				<strong>Employee Breakup of the Company (Division/Sub
+					Division Wise):</strong> <span th:text="${map.get('employeebreakup')}"></span>
+			</p>
+		</div>
+
+	</div>
+</body>
+
+</html>
