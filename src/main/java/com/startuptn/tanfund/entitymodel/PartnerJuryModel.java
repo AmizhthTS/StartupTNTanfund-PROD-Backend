@@ -1,0 +1,39 @@
+package com.startuptn.tanfund.entitymodel;
+
+import java.time.ZonedDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Data
+@Builder
+@Entity(name = "partnerjury")
+public class PartnerJuryModel {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private long id;
+	private long partnerorinvestorid;
+	private long juryid;
+	private boolean absent;
+
+	private String juryname;
+	private String partnername;
+
+	private boolean active;
+	@Column(columnDefinition = "TEXT", nullable = true)
+	private String createdby;
+	private ZonedDateTime createdtimestamp;
+	@Column(columnDefinition = "TEXT", nullable = true)
+	private String modifiedby;
+	private ZonedDateTime modifiedtimestamp;
+}

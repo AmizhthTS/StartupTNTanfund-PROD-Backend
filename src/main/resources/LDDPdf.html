@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Startup Details</title>
+<style>
+@media print {
+	@page {
+		size: A4;
+		margin: 10mm; /* Ensures proper margins */
+	}
+	body {
+		margin: 0;
+		padding: 0;
+	}
+	a {
+		text-decoration: none;
+		border: none;
+	}
+	a img {
+		border: none;
+	}
+
+	/* Prevent tables from splitting across pages */
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-bottom: 10px;
+		page-break-inside: avoid; /* Prevents table break */
+	}
+	thead {
+		display: table-header-group; /* Ensures table headers repeat */
+	}
+
+	/* tr, td, th {
+		page-break-inside: avoid;
+		text-align: center;
+		padding: 5px;
+		border: 1px solid;
+		font-size: 12px;
+	} */
+
+	/* Ensure sections don’t break awkwardly */
+	.section-container {
+		page-break-before: avoid;
+		page-break-after: auto;
+		margin-top: 5px;
+	}
+
+	/* Ensures at least some spacing */
+	table {
+		min-height: 50px;
+	}
+	.clearfix {
+		clear: both;
+	}
+	.no-break {
+		page-break-inside: avoid;
+		page-break-before: auto;
+		page-break-after: auto;
+	}
+}
+</style>
+</head>
+
+<body>
+	<div
+		style="margin: 5px; height: 1000px; padding: 10px; box-sizing: border-box;">
+		<h1 style="text-align: center;">LDD AND FDD</h1>
+
+		<div style="width: '80%'">
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<strong>Startup:</strong> <span style="font-weight: bold;"
+					th:text="${map.get('name')}"></span>
+			</div>
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<strong>Email:</strong> <span th:text="${map.get('email')}"></span>
+			</div>
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<strong>Phone:</strong> <span th:text="${map.get('phone')}"></span>
+			</div>
+			<div style="text-align: left; margin-bottom: 5px;"
+				th:each="map: ${Startups}">
+				<span style="font-weight: bold; margin-right: 5px;">Member
+					Since:</span> <span th:text="${map.get('member')}"></span>
+			</div>
+		</div>
+		<div style="width: '20%'; float: right; margin-top: -100px;"
+			th:each="map: ${Startups}">
+			<img th:src="'data:image/jpeg;base64,' + ${map.get('imageUrl')}"
+				style="width: 100px; height: 100px;" alt="Startup-Logo.jpg" />
+		</div>
+
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Due Diligence Phase 1</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+
+			<div class="no-break">
+				<p>
+					<strong>Details about the Company – Address of the
+						Registered office of the Company and other places (branch offices)
+						from where the Company is carrying on its activities;</strong>
+				</p>
+				<div
+					style="border-style: solid; border-width: thin; padding: 6px; width: 100%;"
+					th:text="${map.get('mainAddress')}"></div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Whether the Company is a Small Company / Start up
+						Company as defined under the Companies Act, 2013 ?</strong>
+				</p>
+				<div
+					style="border-style: solid; border-width: thin; padding: 6px; width: 100%; overflow: auto;"
+					th:text="${map.get('companysizetype')}"></div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Date of incorporation:</strong>
+				</p>
+				<div
+					style="border-style: solid; border-width: thin; width: 100px; height: 20px; text-align: center;"
+					th:text="${map.get('incorporatedate')}"></div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong> If there are any “non-residents” who are
+						shareholders, please provide the said details including any forms
+						filed with RBI for the same;</strong>
+				</p>
+				<div>
+					<span th:text="${map.get('nonresidentshareholder')}"></span>
+				</div>
+				<div>
+					Document Submission:
+					<th:block th:if="${map['nonresidentshareholder']} == 'Yes'">
+						<th:block th:if="${map['nonresshareholderdoccheck']} == 'true'">
+							<a th:href="${map['nonresshareholderdocurl']}" target="_blank">
+								<img th:src="@{${map['nonresshareholderlogourl']}}" alt=""
+								width="40" height="40"></img>
+							</a>
+						</th:block>
+						<th:block th:if="${map['nonresshareholderdoccheck']} == 'false'">
+							<span th:text="${map.get('logourl')}"></span>
+						</th:block>
+					</th:block>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Are there any FEMA compliances in relation to
+						exports/imports -please confirm;</strong>
+				</p>
+				<div th:text="${map.get('femacompliances')}"></div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Details of Employee Stock Option Plan or Sweat
+						Equity Shares issued or proposed to be issued by the Company;</strong>
+				</p>
+				<div>
+					Document Submission:
+					<th:block th:if="${map['employeestockoptiondoccheck']} == 'true'">
+						<a th:href="${map['employeestockoptiondocurl']}" target="_blank">
+							<img th:src="@{${map['employeestockoptionlogourl']}}" alt=""
+							width="40" height="40"></img>
+						</a>
+					</th:block>
+					<th:block th:if="${map['employeestockoptiondoccheck']} == 'false'">
+						<span th:text="${map.get('employeestockoptionlogourl')}"></span>
+					</th:block>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Is the Company required to pay royalty / fees to
+						anyone else for use of their IP/technology? Please provide
+						details;</strong>
+				</p>
+				<div>
+					<span th:text="${map.get('technologyusagefees')}"></span>
+				</div>
+				<div>
+					Document Submission:
+					<th:block th:if="${map['technologyusagefees']} == 'Yes'">
+						<th:block th:if="${map['technologyusagefeesdoccheck']} == 'true'">
+							<a th:href="${map['technologyusagefeesdocurl']}" target="_blank">
+								<img th:src="@{${map['technologyusagefeeslogourl']}}" alt=""
+								width="40" height="40"></img>
+							</a>
+						</th:block>
+						<th:block th:if="${map['technologyusagefeesdoccheck']} == 'false'">
+							<span th:text="${map.get('technologyusagefeeslogourl')}"></span>
+						</th:block>
+					</th:block>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Details of any inter-se shareholder’s agreement or
+						arrangements or understandings between the Promoters; or the
+						Company and any shareholder of the Company;</strong>
+				</p>
+				<div>
+					Document Submission:
+					<th:block th:if="${map['shareholderagreementdoccheck']} == 'true'">
+						<a th:href="${map['shareholderagreementdocurl']}" target="_blank">
+							<img th:src="@{${map['shareholderagreementlogourl']}}" alt=""
+							width="40" height="40"></img>
+						</a>
+					</th:block>
+					<th:block th:if="${map['shareholderagreementdoccheck']} == 'false'">
+						<span th:text="${map.get('shareholderagreementlogourl')}"></span>
+					</th:block>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Whether there are restrictions (in relation to
+						Non-Compete, Confidentiality, being engaged in other entities
+						etc.) in the Employment Agreement with its Directors / KMP</strong>
+				</p>
+				<div>
+					<span th:text="${map.get('employmentrestrictions')}"></span>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Financial statements of the Company (including
+						balance sheets, profit and loss accounts, cash flow statements
+						etc) for last 3 financial years</strong>
+				</p>
+				<div>
+					Document Submission:
+					<th:block th:if="${map['financialstatementdoccheck']} == 'true'">
+						<a th:href="${map['financialstatementdocurl']}" target="_blank">
+							<img th:src="@{${map['financialstatementlogourl']}}" alt=""
+							width="40" height="40"></img>
+						</a>
+					</th:block>
+					<th:block th:if="${map['financialstatementdoccheck']} == 'false'">
+						<span th:text="${map.get('financialstatementlogourl')}"></span>
+					</th:block>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Please provide a copy of the employment agreement
+						(sample) of the employees for our review.</strong>
+				</p>
+				<div>
+					Document Submission:
+					<th:block
+						th:if="${map['employmentagreeforemploydoccheck']} == 'true'">
+						<a th:href="${map['employmentagreeforemploydocurl']}"
+							target="_blank"> <img
+							th:src="@{${map['employmentagreeforemploylogourl']}}" alt=""
+							width="40" height="40"></img>
+						</a>
+					</th:block>
+					<th:block
+						th:if="${map['employmentagreeforemploydoccheck']} == 'false'">
+						<span th:text="${map.get('employmentagreeforemploylogourl')}"></span>
+					</th:block>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Whether the Company has necessary licenses for use
+						of the software it is using.</strong>
+				</p>
+				<div>
+					<span th:text="${map.get('licensed')}"></span>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Whether the Company has any audit report
+						certifying compliance with Data Security standards of the Company</strong>
+				</p>
+				<div>
+					<span th:text="${map.get('companyauditreport')}"></span>
+				</div>
+				<div>
+					Document Submission:
+					<th:block th:if="${map['companyauditreport']} == 'Yes'">
+						<th:block th:if="${map['companyauditreportdoccheck']} == 'true'">
+							<a th:href="${map['companyauditreportdocurl']}" target="_blank">
+								<img th:src="@{${map['companyauditreportlogourl']}}" alt=""
+								width="40" height="40"></img>
+							</a>
+						</th:block>
+						<th:block th:if="${map['companyauditreportdoccheck']} == 'false'">
+							<span th:text="${map.get('companyauditreportlogourl')}"></span>
+						</th:block>
+					</th:block>
+				</div>
+			</div>
+
+			<div class="section-container">
+				<p>
+					<strong> other places (branch offices) from where the
+						Company is carrying on its activities:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Address</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								State</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								District</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Pincode</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${branches}" style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Address')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('State')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('District')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Pincode')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Whether there is any lease/rental agreement for
+						the registered office of the Company. If so please share a copy of
+						the same and fill in the details of the same below.</strong>
+				</p>
+
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Address</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Document</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${leaseRental}" style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Address')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px; padding: 10px">
+								<th:block th:if="${map['leasedoccheck']} == 'true'">
+									<a th:href="${map['leasedocurl']}" target="_blank"> <img
+										th:src="@{${map['logourl']}}" alt="" width="20" height="20"></img>
+									</a>
+								</th:block> <th:block th:if="${map['leasedoccheck']} == 'false'">
+									<img th:src="@{${map['logourl']}}" alt="" width="20"
+										height="20"></img>
+								</th:block>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong> Copies of all material Agreements / MoUs /
+						Contracts entered into by the Company with the vendors/ business
+						associates of the Company which are currently in existence:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Party Name</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Type of contract</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Value per Annum</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Validity period</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${materialAgreementsListMap}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('PartyName')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('ContractType')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('ValuePerAnnum')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('ValidityPeriod')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>List of trademarks, copyrights, patents, designs
+						and other intellectual property of the Company (including any
+						pending applications)</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Property</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Details</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Status</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Owned By</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Document</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${intellectualProperties}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Property')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Details')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Status')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Details')}"></span></td>
+							<td style="text-align: center; border: 1px solid; padding: 10px">
+								<th:block th:if="${map['documentCheck']} == 'true'">
+									<a th:href="${map['documentUrl']}" target="_blank"> <img
+										th:src="@{${map['logourl']}}" alt="" width="20" height="20"></img>
+									</a>
+								</th:block> <th:block th:if="${map['documentCheck']} == 'false'">
+									<!-- <span th:text="${map.get('documentUrl')}"></span> -->
+									<img th:src="@{${map['logourl']}}" alt="" width="20"
+										height="20"></img>
+								</th:block>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Details of all immovable properties leased by the
+						Company for its business;</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Address</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Lease rent</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Lessor</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Term / duration</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Stamping or Registration Status</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${immovablePropertyList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Address')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Lease')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Lessor')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('LeaseTerm')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Stamping&Registration')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Details of any complaints and litigation in
+						respect of the Company or its Promoters/Directors:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Litigation and Venue/ Forum</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Party</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Indicative Amount</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${complaintsList}" style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Litigation')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Party')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Amount')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Organizational Chart, Number of employees at each
+						level and other details:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Type</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Total Employees</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Covered under PF/ESI</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${Teams}" style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Type')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Employees')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('PF')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Details of insurance policies obtained by the
+						Company for its business/ assets including any liability related
+						insurance policies</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Name of Insurance</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Type of Insurance</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								What is Covered</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Validity</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Document</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${companyInsuranceList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('type')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('covered')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('validity')}"></span></td>
+							<td style="text-align: center; border: 1px solid; padding: 10px">
+								<th:block th:if="${map['insurancedoccheck']} == 'true'">
+									<a th:href="${map['insurancedocurl']}" target="_blank"> <img
+										th:src="@{${map['logourl']}}" alt="" width="20" height="20"></img>
+									</a>
+								</th:block> <th:block th:if="${map['insurancedoccheck']} == 'false'">
+									<img th:src="@{${map['logourl']}}" alt="" width="20"
+										height="20"></img>
+								</th:block>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Status of compliance under various laws</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Act</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Whether obtained / Not</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Validity period</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Status of compliance</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${laborLawList}" style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Act')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('obtained')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Validity')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Status')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Business specific licenses/registrations and their
+						applicability to the Company:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Name of License</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Whether obtained / Not</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Validity period</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Status</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${businessSpecLise}" style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('obtained')}"></span></td>
+							<th:block th:if="${map['obtained']} == 'Yes'">
+								<td
+									style="text-align: center; border: 1px solid; font-size: 10px;"><span
+									th:text="${map.get('Validity')}"></span></td>
+								<td
+									style="text-align: center; border: 1px solid; font-size: 10px;"><span
+									th:text="${map.get('Status')}"></span></td>
+							</th:block>
+							<th:block th:if="${map['obtained']} == 'No'">
+								<td
+									style="text-align: center; border: 1px solid; font-size: 10px;">
+									<span> - </span>
+								</td>
+								<td
+									style="text-align: center; border: 1px solid; font-size: 10px;">
+									<span> - </span>
+								</td>
+							</th:block>
+
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Please update the status of the following and also
+						share copies of the following policies:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Name</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Status</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${policies}" style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Status')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+		</div>
+		<p style="page-break-after: always;">&nbsp;</p>
+
+		<div style="text-align: center; margin: 30px 0;">
+			<h2>Due Diligence Phase 2</h2>
+		</div>
+		<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+
+			<p style="color: blue;">
+				<strong>Please provide a Certificate from a Practising
+					Company Secretary / Chartered Accountant covering the following
+					declarations given below:</strong>&nbsp;
+			</p>
+
+			<div class="no-break">
+				<p>
+					<strong>Confirmation that Company has appointed
+						MD/WTD/CFO/Co Secy/KMP as required:</strong>
+				</p>
+				<div th:text="${map.get('confirmofkmpappointment')}"></div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Confirm that there are no guarantees that the
+						Company is a party to. If so, to provide details of the same</strong>
+				</p>
+				<div th:text="${map.get('companyguarantee')}"></div>
+				<div>
+					Document Submission:
+					<th:block th:if="${map['companyguarantee']} == 'Yes'">
+						<th:block th:if="${map['companyguaranteedoccheck']} == 'true'">
+							<a th:href="${map['companyguaranteedocurl']}" target="_blank">
+								<img th:src="@{${map['companyguaranteelogourl']}}" alt=""
+								width="40" height="40"></img>
+							</a>
+						</th:block>
+						<th:block th:if="${map['companyguaranteedoccheck']} == 'false'">
+							<span th:text="${map.get('companyguaranteelogourl')}"></span>
+						</th:block>
+					</th:block>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Please confirm whether Section 185 / Section 186
+						of Companies Act has been attracted to any of the transactions
+						undertaken by the Company and if so what steps the Company has
+						taken in this regard.</strong>
+				</p>
+				<div style="display: flex; width: 100%;">
+					<!-- Left Div -->
+					<div style="flex: 1; padding: 6px;"
+						th:text="${map.get('section185186')}"></div>
+
+					<!-- Right Div -->
+					<div
+						style="flex: 1; border-style: solid; border-width: thin; padding: 6px; overflow: auto;"
+						th:text="${map.get('section185186compliance')}"></div>
+				</div>
+			</div>
+
+			<p style="color: blue;">
+				<strong>Website Disclosure: </strong>
+			</p>
+
+			<div class="no-break">
+				<p>
+					<strong>Does Company have a Website </strong>
+				</p>
+				<div th:text="${map.get('companyhavewebsite')}"></div>
+				<div>
+					<th:block th:if="${map['companyhavewebsite']} == 'Yes'">
+						<div class="no-break">
+							<p>
+								<strong>If so, has it disclosed AGM Notice and Annual
+									Return on Website </strong>
+							</p>
+							<div th:text="${map.get('annualreturndisclosure')}"></div>
+						</div>
+
+						<div class="no-break">
+							<p>
+								<strong>Does the Website contain details of Registered
+									Office, CIN etc. of the Company </strong>
+							</p>
+							<div th:text="${map.get('companydetailsonwebsite')}"></div>
+						</div>
+					</th:block>
+				</div>
+			</div>
+
+			<p style="color: blue;">
+				<strong>FEMA Compliances: </strong>
+			</p>
+
+			<div class="no-break">
+				<p>
+					<strong>Details of all forms filed with for Issue
+						/Transfer of shares </strong>
+				</p>
+				<div th:text="${map.get('shareissuetransferforms')}"></div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Annual Returns / FLA/ APR duly filed</strong>
+				</p>
+				<div th:text="${map.get('annualreturns')}"></div>
+				<div>
+					Document Submission:
+					<th:block th:if="${map['annualreturns']} == 'Yes'">
+						<th:block th:if="${map['annualreturnsdoccheck']} == 'true'">
+							<a th:href="${map['annualreturnsdocurl']}" target="_blank"> <img
+								style="padding-left: 10px;"
+								th:src="@{${map['annualreturnslogourl']}}" alt="" width="40"
+								height="40"></img>
+							</a>
+						</th:block>
+						<th:block th:if="${map['annualreturnsdoccheck']} == 'false'">
+							<span th:text="${map.get('annualreturnslogourl')}"></span>
+						</th:block>
+					</th:block>
+				</div>
+			</div>
+
+			<div class="no-break">
+				<p>
+					<strong>Whether FIRMS portal duly updated</strong>
+				</p>
+				<div th:text="${map.get('firmsportal')}"></div>
+			</div>
+
+			<div class="section-container">
+				<p>
+					<strong>We hereby confirm that the Company has maintained
+						the following statutory registers as required under the Companies
+						Act, 2013:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Details of Statutory Registers</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Remarks</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Document</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${companyStatutoryRegisterMapList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('details')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('remarks')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px; padding: 10px">
+								<th:block th:if="${map['statutoryregisterdoccheck']} == 'true'">
+									<a th:href="${map['statutoryregisterdocurl']}" target="_blank">
+										<img th:src="@{${map['logourl']}}" alt="" width="20"
+										height="20"></img>
+									</a>
+								</th:block> <th:block
+									th:if="${map['statutoryregisterdoccheck']} == 'false'">
+									<span th:text="${map.get('logourl')}"></span>
+								</th:block>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>We hereby confirm that the Company has filed the
+						following forms with ROC for the period specified below and also
+						confirm that other than the above mentioned forms, there are no
+						forms which are required to be filed with the ROC during the
+						period under review:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Financial Year</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Remarks</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Form Filed</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Document</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${companyRocFiledMapList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('year')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('remarks')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('formfiled')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px; padding: 10px">
+								<th:block th:if="${map['formfiled']} == 'Yes'">
+									<th:block th:if="${map['filedrocdoccheck']} == 'true'">
+										<a th:href="${map['filedrocdocurl']}" target="_blank"> <img
+											style="padding-left: 10px;" th:src="@{${map['logourl']}}"
+											alt="" width="20" height="20"></img>
+										</a>
+									</th:block>
+									<th:block th:if="${map['filedrocdoccheck']} == 'false'">
+										<span th:text="${map.get('logourl')}"></span>
+									</th:block>
+								</th:block> <th:block th:if="${map['filedrocdoccheck']} == 'false'">
+									<span>-</span>
+								</th:block>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>The following are the details of Board meetings
+						held for the period given below and we hereby confirm that the
+						Company has maintained all Board Meeting Minutes, notices,
+						attendance registers and related documents as per the requirements
+						of the Companies Act, 2013 and the Secretarial Standards.</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Financial Year</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Date of Board Meeting</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Remarks</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Document</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${companyBoardMeetingsMapList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('year')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('date')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('remarks')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px; padding: 10px">
+								<th:block th:if="${map['maintainedboarddoccheck']} == 'true'">
+									<a th:href="${map['maintainedboarddocurl']}" target="_blank">
+										<img th:src="@{${map['logourl']}}" alt="" width="20"
+										height="20"></img>
+									</a>
+								</th:block> <th:block th:if="${map['maintainedboarddoccheck']} == 'false'">
+									<span th:text="${map.get('logourl')}"></span>
+								</th:block>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>The following are the details of General meetings
+						held for the period given below and we hereby confirm that the
+						Company has maintained all General Meeting Minutes, notices,
+						attendance registers and related documents as per the requirements
+						of the Companies Act, 2013 and the Secretarial Standards.</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Financial Year</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Date of Board Meeting</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Remarks</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Document</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${companyGeneralMeetingsMapList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('year')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('date')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('remarks')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px; padding: 10px">
+								<th:block th:if="${map['maintainedboarddoccheck']} == 'true'">
+									<a th:href="${map['maintainedboarddocurl']}" target="_blank">
+										<img th:src="@{${map['logourl']}}" alt="" width="20"
+										height="20"></img>
+									</a>
+								</th:block> <th:block th:if="${map['maintainedboarddoccheck']} == 'false'">
+									<span th:text="${map.get('logourl')}"></span>
+								</th:block>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>The Shareholding pattern of the Company as on date
+						along with copies of all share certificates for the present
+						shareholders:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Name</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Date</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Number of Shares</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Share Certificate Number</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Form SH4</th>
+
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${startupShareHoldingPatternList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Date')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Shares')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('CertfNo')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('DulyStamped')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Details of Directors (as on date) as per the
+						format below:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Name</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Address</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								DIN Number</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Form MBP-1</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Date of Filing</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${directorsInterestedCompaniesList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Address')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('DIN')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Interested')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Date')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Details of Remuneration paid to Directors (for the
+						last 3 financial years):</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Name of Director</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Financial Year</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Remuneration</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Date of Board resolution</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${remunerationPaidToDirectorsList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('FY')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Remuneration')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Date')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Details of all related party transactions as per
+						the following format for the last 3 financial years:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Financial Year</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Name of related party</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Nature of transaction</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Amount</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Declaration given by directors in case of loan from directors</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Board Authorisation date</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Whether DPT-3 filed with date of filing</th>
+
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${relatedPartyTransactionsList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('FY')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Nature')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Amount')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px; padding: 10px">
+								<th:block th:if="${map['dirloandeclarationdoccheck']} == 'true'">
+									<a th:href="${map['dirloandeclarationdocurl']}" target="_blank">
+										<img th:src="@{${map['logourl']}}" alt="" width="20"
+										height="20"></img>
+									</a>
+								</th:block> <th:block
+									th:if="${map['dirloandeclarationdoccheck']} == 'false'">
+									<span th:text="${map.get('logourl')}"></span>
+								</th:block>
+							</td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Date')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('DPT3')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Details of all borrowings (both secured and
+						unsecured) made by the Company as per the following format along
+						with copies of the loan agreement, forms filed, if any:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Name of Lender</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Amount</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Secured / unsecured</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Repayment terms</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Date of borrowing</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Board Authorisation Date</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								DPT-3 filed</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${detailsOfBorrowingsList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Amount')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Secured')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('TermsOrInterest')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Date')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('BoardAuthorizationDate')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('DPT3Filed')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Details of investments made by the Company / loans
+						granted by the Company:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Party Name</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Amount</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Nature</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								FinancialYear</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${companyInvestmentsOrLoans}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Amount')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Nature')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('FY')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Date of appointment of existing auditor and filing
+						of forms with RoC</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Name of Auditor</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Period of appointment</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Remuneration</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Date of Board resolution approving the same and filing with RoC</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${existingAuditorAppointmentMapList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Name')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Period')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Remuneration')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Date')}"></span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="clearfix"></div>
+
+			<div class="section-container">
+				<p>
+					<strong>Details of filing Annual Accounts and Annual
+						Returns for the last 3 years:</strong>
+				</p>
+				<table
+					style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+					<thead>
+						<tr>
+							<th
+								style="width: 17%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">#
+							</th>
+							<th
+								style="width: 20%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Financial Year</th>
+							<th
+								style="width: 15%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Form filed</th>
+							<th
+								style="width: 10%; text-align: center; padding: 5px; border: 1px solid; font-size: 13px;">
+								Date of filing</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="map: ${annualFilingsLast3YearsMapList}"
+							style="line-height: 20px;">
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('sno')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Year')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Formfiled')}"></span></td>
+							<td
+								style="text-align: center; border: 1px solid; font-size: 10px;"><span
+								th:text="${map.get('Date')}"></span></td>
+						</tr>
+
+					</tbody>
+				</table>
+
+				<div style="text-align: center; margin: 30px 0;">
+					<h2>Due Diligence Phase 3</h2>
+				</div>
+				<div style="margin-bottom: 20px;" th:each="map: ${Startups}">
+
+					<div class="no-break">
+						<p>
+							<strong>Prior to Company/LLP incorporation, whether the
+								business was conducted through sole proprietorship,LLP or
+								partnership:</strong>
+						</p>
+						<div
+							style="border-style: solid; border-width: thin; padding: 6px; width: 100%;"
+							th:text="${map.get('priorOperations')}"></div>
+					</div>
+						<div class="no-break">
+						<p>
+							<strong>Are the operations in the prior entity still continuing:</strong>
+						</p>
+						<div
+							style="border-style: solid; border-width: thin; padding: 6px; width: 100%;"
+							th:text="${map.get('priorEntity')}"></div>
+					</div></div>
+				</div>
+
+			</div>
+		</div>
+</body>
+
+</html>

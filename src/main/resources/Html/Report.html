@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reports</title>
+<style>
+@page {
+	size: A4;
+	margin: 0;
+}
+
+body {
+	margin: 0;
+}
+
+table {
+	width: 90%;
+	margin: 20px 0px 20px 0px;
+	border-collapse: collapse;
+	overflow: hidden;
+	margin: 0 auto;
+}
+
+th, td {
+	border: 1px solid black;
+	padding: 8px;
+	text-align: center;
+}
+
+th {
+	background-color: #f2f2f2;
+}
+
+.page-break {
+	page-break-before: always;
+}
+</style>
+</head>
+
+<body style="background-color: #253b80;">
+
+	<div style="text-align: center;">
+		<img style="margin-top: 26px;"
+			src="https://startuptn-public-files.s3.ap-south-1.amazonaws.com/startup-white.png"
+			alt="Dynamic Image" height="70px" width="300px" />
+	</div>
+
+	<div
+		style="font-size: 28px; text-align: left; font-weight: bold; margin: 0 20px 20px 50px; color: #f2f2f2" th:text="' ' + ${Role} + ' Reports'"> </div>
+
+	<div>
+		<table>
+			<tr style="font-size: 15px;">
+				<th style="border-top-left-radius: 4px;">#</th>
+				<th>Startup Name</th>
+				<th>District</th>
+				<th>Assigned to hub</th>
+				<th>Entity</th>
+				<th>Onboarded Type</th>
+				<th style="width: 12%;">Date</th>
+				<th style="border-top-right-radius: 4px;">Status</th>
+			</tr>
+			<tr style="background-color: white; font-size: 12px;"
+				th:each="map: ${Pageone}">
+
+				<td th:text="${map.get('Sno')}"></td>
+				<td th:text="${map.get('Startupname')}"></td>
+				<td th:text="${map.get('District')}"></td>
+				<td th:text="${map.get('Assigned to hub')}"></td>
+				<td th:text="${map.get('Entity')}"></td>
+				<td th:text="${map.get('Onboarded type')}"></td>
+				<td th:text="${map.get('Date')}"></td>
+				<td th:text="${map.get('Status')}"></td>
+			</tr>
+		</table>
+		<div class="page-break"></div>
+	</div>
+
+	<div style="margin-top: 30px;" th:if="${Two}">
+		<table>
+			<tr style="font-size: 15px;">
+				<th style="border-top-left-radius: 4px;">#</th>
+				<th>Startup Name</th>
+				<th>District</th>
+				<th>Assigned to hub</th>
+				<th>Entity</th>
+				<th>Onboarded Type</th>
+				<th style="width: 12%;">Date</th>
+				<th style="border-top-right-radius: 4px;">Status</th>
+			</tr>
+			<tr style="background-color: white; font-size: 12px;"
+				th:each="map: ${Pagetwo}">
+
+				<td th:text="${map.get('Sno')}"></td>
+				<td th:text="${map.get('Startupname')}"></td>
+				<td th:text="${map.get('District')}"></td>
+				<td th:text="${map.get('Assigned to hub')}"></td>
+				<td th:text="${map.get('Entity')}"></td>
+				<td th:text="${map.get('Onboarded type')}"></td>
+				<td th:text="${map.get('Date')}"></td>
+				<td th:text="${map.get('Status')}"></td>
+			</tr>
+		</table>
+		<div class="page-break"></div>
+	</div>
+
+	<div style="margin-top: 30px;" th:if="${Three}">
+		<table>
+			<tr style="font-size: 15px;">
+				<th style="border-top-left-radius: 4px;">#</th>
+				<th>Startup Name</th>
+				<th>District</th>
+				<th>Assigned to hub</th>
+				<th>Entity</th>
+				<th>Onboarded Type</th>
+				<th style="width: 12%;">Date</th>
+				<th style="border-top-right-radius: 4px;">Status</th>
+			</tr>
+			<tr style="background-color: white; font-size: 12px;"
+				th:each="map: ${Pagethree}">
+
+				<td th:text="${map.get('Sno')}"></td>
+				<td th:text="${map.get('Startupname')}"></td>
+				<td th:text="${map.get('District')}"></td>
+				<td th:text="${map.get('Assigned to hub')}"></td>
+				<td th:text="${map.get('Entity')}"></td>
+				<td th:text="${map.get('Onboarded type')}"></td>
+				<td th:text="${map.get('Date')}"></td>
+				<td th:text="${map.get('Status')}"></td>
+			</tr>
+		</table>
+		<div class="page-break"></div>
+	</div>
+
+	<div style="margin-top: 30px;" th:if="${Four}">
+		<table>
+			<tr style="font-size: 15px;">
+				<th style="border-top-left-radius: 4px;">#</th>
+				<th>Startup Name</th>
+				<th>District</th>
+				<th>Assigned to hub</th>
+				<th>Entity</th>
+				<th>Onboarded Type</th>
+				<th style="width: 12%;">Date</th>
+				<th style="border-top-right-radius: 4px;">Status</th>
+			</tr>
+			<tr style="background-color: white; font-size: 12px;"
+				th:each="map: ${Pagefour}">
+
+				<td th:text="${map.get('Sno')}"></td>
+				<td th:text="${map.get('Startupname')}"></td>
+				<td th:text="${map.get('District')}"></td>
+				<td th:text="${map.get('Assigned to hub')}"></td>
+				<td th:text="${map.get('Entity')}"></td>
+				<td th:text="${map.get('Onboarded type')}"></td>
+				<td th:text="${map.get('Date')}"></td>
+				<td th:text="${map.get('Status')}"></td>
+			</tr>
+		</table>
+		<div class="page-break"></div>
+	</div>
+
+	<div style="margin-top: 30px;" th:if="${Five}">
+		<table>
+			<tr style="font-size: 15px;">
+				<th style="border-top-left-radius: 4px;">#</th>
+				<th>Startup Name</th>
+				<th>District</th>
+				<th>Assigned to hub</th>
+				<th>Entity</th>
+				<th>Onboarded Type</th>
+				<th style="width: 12%;">Date</th>
+				<th style="border-top-right-radius: 4px;">Status</th>
+			</tr>
+			<tr style="background-color: white; font-size: 12px;"
+				th:each="map: ${Pagefive}">
+
+				<td th:text="${map.get('Sno')}"></td>
+				<td th:text="${map.get('Startupname')}"></td>
+				<td th:text="${map.get('District')}"></td>
+				<td th:text="${map.get('Assigned to hub')}"></td>
+				<td th:text="${map.get('Entity')}"></td>
+				<td th:text="${map.get('Onboarded type')}"></td>
+				<td th:text="${map.get('Date')}"></td>
+				<td th:text="${map.get('Status')}"></td>
+			</tr>
+		</table>
+		<div class="page-break"></div>
+	</div>
+
+</body>
+
+</html>

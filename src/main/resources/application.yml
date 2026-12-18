@@ -1,0 +1,75 @@
+server:
+  port: 80
+  servlet:
+    context-path: /tanfund
+  forward-headers-strategy: native
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,logfile
+  endpoint:
+    logfile:
+      enabled: true
+      external-file: /opt/tanfund/apache-tomcat-10.1.18/logs/catalina.out
+    health:
+      show-details: always
+      show-components: always
+
+spring:
+  freemarker:
+    check-template-location: false
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: startuptnadmin
+    password: tanfund2024*
+    url: jdbc:postgresql://startuptntanfund.cva40kkq0dp1.ap-south-1.rds.amazonaws.com:5432/postgres?currentSchema=public
+  data:
+    rest:
+       detection-strategy: annotated
+  jpa:
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    open-in-view: false
+    properties:
+      jakarta:
+        persistence:
+          sharedCache:
+            mode: ALL
+  mail:
+    tanfund:
+      username: tanfund@startuptn.in
+      password: ygahcnmldadotqte
+      cc:
+    scstfund:
+      username: scstfund@startuptn.in
+      password: dczjkiiralzxlayh
+      cc:
+    errorReceipients: pradeepa@amizhth.com
+  http:
+    multipart: 
+      enabled: true
+  sql:
+    init:
+      platform: postgres
+      mode: always
+      continue-on-error: false
+
+MaxImageSizeInMB: 10
+OTPValidatityInSeconds: 180
+header-key-list:
+  log4jThreadContextList:
+     
+logging:
+  pattern:
+    console: "%d %-5level %logger : %msg%n"
+    file: "%d %-5level [%thread] %logger : %msg%n"
+
+swagger:
+  username: swaggeradmin
+  password: swagger@123

@@ -1,0 +1,46 @@
+08-12-2023 :: Antony Basco J :: Admin Module (Enabled Active and Inactive Filter)
+08-12-2023 :: Antony Basco J :: Admin Module (Search Filter Issue Fix)
+23-01-2024 :: Antony Basco J :: StartupCategory included, apply for tanseed 6.0 api included, always edit unless applied for tanseed 6.0 updated.
+25-01-2024 :: Antony Basco J :: home api, accepttanseedterms attribute, tanseed 6.0 button updates
+29-01-2024 :: Antony Basco J :: Send Email to startups when applied for TANSEED, TANSEED partners list
+30-01-2024 :: Antony Basco J :: MatchMaking Engine - Skip conditions for TANSEED Application and Associate, Add New Fund Program as TANSEED 6.0 for Investors, Registration Success Email - Design Update
+01-02-2024 :: Antony Basco J :: Added DPIIT Registered and if yes DPIIT Reg No Attribute, Registration Success Email - Design Update, Logout API Bugfix.
+01-02-2024 :: Antony Basco J :: Email campaign for startups who have not yet completed application
+09-02-2024 :: Antony Basco J :: Submit for Validation logic Change, Send email scheduled at 7 AM IST
+30-03-2024 :: Antony Basco J :: TANSEED Admin logic
+18-11-2024 :: Agalya C :: Admin status update SCST-04-322,SCST-04-323
+18-11-2024 :: Agalya C :: changed startupldddetailsrepository
+19-11-2024 :: Agalya C :: changed enable button in deep dive and dd
+20-11-2024 :: Agalya C :: bug Fix - SCST-04-327,SCST-04-328,SCST-04-329,SCST-04-331
+20-11-2024 :: Gowsik :: Phase -> 1 : Organizational Chart, Number of employees at each level & other details -> Completed.
+20-11-2024 :: Gowsik :: Phase -> 1 : 2 questions:  Annexures for Revenue, GST, TDS and Other Statutory Compliances?
+20-11-2024 :: Gowsik :: Phase -> 1 : Share Capital and Payroll Format.
+20-11-2024 :: Gowsik :: Phase -> 1 : Prior to Company/LLP incorporation, whether the business was conducted through sole proprietorship,LLP or partnership? If yes, are the operations in the prior entity still continuing?
+                                     If yes, then those sole proprietorship or partnership's books, GST, TDS & other necessary documents to be shared.
+20-11-2024 :: Gowsik :: Phase -> 1 : Please provide an overview of your product or service solution—include the complete architecture and specifications. Please share this as a document.
+20-11-2024 :: Gowsik :: Phase -> 1 : Company registered Name - New Field.
+21-11-2024 :: Gowsik :: Phase -> 1 : Please provide us with a copy of the above for our review along with the PCS certificate.
+21-11-2024 :: Gowsik :: Phase -> 1 : Is the Company required to pay royalty / fees to anyone else for use of their IP/technology ? Please provide details.
+21-11-2024 :: Gowsik :: Phase -> 1 : Once The share Holding percentage reaches 100% then only the application should be allowed to submit for validation.
+26-11-2024 :: Gowsik :: Phase -> 2 : Prior Documents for FDD - 93 fields.
+26-11-2024 :: Agalya C :: Mark as editable - SCST Admin.
+26-11-2024 :: Agalya C :: Bug Fixes Phase -> 1.
+26-11-2024 :: Agalya C :: Bug Fixes-SCST-04-355,SCST-04-356,SCST-04-357,SCST-04-358,SCST-04-359,SCST-04-360,SCST-04-363
+26-11-2024 :: Agalya C :: user update-->removed sysout.
+26-11-2024 :: Agalya C :: Bug Fixes-SCST-04-365
+26-11-2024 :: Agalya C :: Bug Fixes-SCST-04-366
+27-11-2024 :: Agalya C :: changed obtained to Boolean data type
+27-11-2024 :: Agalya C :: All Stakeholders - Show startups in master list even if they got promoted to next round
+27-11-2024 :: Agalya C :: Bug Fixes-SCST-04-367,SCST-04-368,SCST-04-369
+27-11-2024 :: Agalya C :: Bug Fixes-SCST-04-366
+27-11-2024 :: Agalya C :: null check 
+28-11-2024 :: Gowsik :: BDD DashBoard Change.
+28-11-2024 :: Agalya C :: Startup All Details Export - Evaluator Hub
+28-11-2024 :: Agalya C :: Startup All Details Export - BDD First Connect and Deepdive
+28-11-2024 :: Agalya C :: Startup All Details Export -commiting HTML files 
+28-11-2024 :: Agalya C :: Phase 2-Bug Fixes
+02-12-2024 :: Gowsik :: LDD and FDD Dashboard Changes.
+03-11-2024 :: Agalya C :: Startup All Details Export -FDD 
+03-11-2024 :: Agalya C :: Startup All Details Export-Changed to Async
+04-11-2024 :: Agalya C :: Startup All Details Export -BDD-Bugd fix
+04-11-2024 :: Agalya C :: Startup All Details Export -LDD
